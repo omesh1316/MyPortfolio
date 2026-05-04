@@ -1,35 +1,17 @@
-import React, { useState } from "react";
-import "../styles/navbar.css";
+import React from 'react';
 
-const Navbar = ({ onHomeClick, onProjectsClick, onSkillsClick, onCertificationsClick, onContactClick }) => {
-  const [open, setOpen] = useState(false);
-
+const Navbar = () => {
   return (
-    <nav className="navbar">
-      <div className="nav-logo">MyPortfolio</div>
-
-      {/* Desktop Menu */}
-      <ul className="nav-links">
-        <li onClick={onHomeClick}>Home</li>
-        <li onClick={onProjectsClick}>Projects</li>
-        <li onClick={onSkillsClick}>Skills</li>
-        <li onClick={onCertificationsClick}>Certifications</li>
-        <li onClick={onContactClick}>Contact</li>
-      </ul>
-
-      {/* Mobile Menu Icon */}
-      <div className="mobile-menu-icon" onClick={() => setOpen(!open)}>
-        ☰
+    <nav className="fixed top-0 left-0 right-0 z-40 p-6 glass mx-auto mt-4 max-w-5xl rounded-full flex justify-between items-center transition-all">
+      <div className="font-mono font-bold text-xl tracking-wider text-cyber-accent glow-text cursor-pointer">
+        PORTFOLIO
       </div>
-
-      {/* Mobile Dropdown */}
-      <ul className="mobile-nav" style={{ display: open ? 'flex' : 'none' }}>
-        <li onClick={() => { onHomeClick(); setOpen(false); }}>Home</li>
-        <li onClick={() => { onProjectsClick(); setOpen(false); }}>Projects</li>
-        <li onClick={() => { onSkillsClick(); setOpen(false); }}>Skills</li>
-        <li onClick={() => { onCertificationsClick(); setOpen(false); }}>Certifications</li>
-        <li onClick={() => { onContactClick(); setOpen(false); }}>Contact</li>
-      </ul>
+      <div className="flex gap-8 text-sm uppercase tracking-widest">
+        <a href="#home" className="hover:text-cyber-accent transition-colors">Home</a>
+        <a href="#experience" className="hover:text-cyber-accent transition-colors">Experience</a>
+        <a href="#projects" className="hover:text-cyber-accent transition-colors">Projects</a>
+        <a href="#certifications" className="hover:text-cyber-accent transition-colors">Certifications</a>
+      </div>
     </nav>
   );
 };

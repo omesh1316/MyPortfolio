@@ -1,43 +1,53 @@
-import React, { useState } from "react";
-import "../styles/projects.css";
-import projects from "../data/projects";
-import { useScrollAnimation } from "../hooks/useScrollAnimation";
+import React from 'react';
+import { motion } from 'framer-motion';
+
+const projects = [
+  {
+    title: 'Agri-Ecom',
+    description: 'A full-stack agricultural e-commerce platform with real-time tracking.',
+    span: 'col-span-1 md:col-span-2 row-span-2',
+    color: 'from-green-500/20 to-emerald-900/20',
+  },
+  {
+    title: 'Distributed Log Intelligence',
+    description: 'Highly scalable log monitoring and analysis system.',
+    span: 'col-span-1 row-span-1',
+    color: 'from-blue-500/20 to-indigo-900/20',
+  },
+  {
+    title: 'AI Chat Assistant',
+    description: 'Conversational agent built using modern LLMs.',
+    span: 'col-span-1 row-span-1',
+    color: 'from-purple-500/20 to-fuchsia-900/20',
+  },
+];
 
 const Projects = () => {
-  const [ref, isVisible] = useScrollAnimation();
-  const [filter, setFilter] = useState("All");
-
-  const categories = ["All", "Web", "Game", "Python", "React"];
-  const filteredProjects = filter === "All" ? projects : projects.filter(p => p.category === filter);
-
   return (
-    <div ref={ref} className={`projects-section ${isVisible ? 'fade-in-visible' : 'fade-in-hidden'}`}>
-      <h2 className="projects-title">My Projects</h2>
-
-      <div className="project-filters">
-        {categories.map(cat => (
-          <button
-            key={cat}
-            className={`filter-btn ${filter === cat ? 'active' : ''}`}
-            onClick={() => setFilter(cat)}
+    <div className="pt-20">
+      <h2 className="text-4xl font-bold mb-12 text-center glow-text text-cyber-accent">Featured Projects</h2>
+      
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[250px]">
+        {projects.map((project, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.5, delay: index * 0.1 }}
+            className={`glass rounded-3xl p-8 flex flex-col justify-end relative overflow-hidden group cursor-pointer ${project.span}`}
           >
-            {cat}
-          </button>
-        ))}
-      </div>
-
-      <div className="projects-container">
-        {filteredProjects.map((project, index) => (
-          <div className="project-card slide-up" key={index}>
-            <img src={project.image} alt={project.title} className="project-img" />
-
-            <h3 className="project-name">{project.title}</h3>
-            <p className="project-desc">{project.description}</p>
-
-            <a className="project-btn" href={project.link} target="_blank" rel="noreferrer">
-              View Project →
-            </a>
-          </div>
+            <div className={`absolute inset-0 bg-gradient-to-br ${project.color} opacity-50 group-hover:opacity-100 transition-opacity duration-500`} />
+            
+            <div className="relative z-10 transform group-hover:-translate-y-2 transition-transform duration-300">
+              <h3 className="text-2xl font-bold mb-2">{project.title}</h3>
+              <p className="text-gray-400 group-hover:text-gray-200 transition-colors">{project.description}</p>
+            </div>
+            
+            <div className="absolute top-8 right-8 w-12 h-12 rounded-full border border-white/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:rotate-45">
+              ↗
+            </div>
+          </motion.div>
         ))}
       </div>
     </div>
